@@ -6,6 +6,7 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 
 - **系列：** Top Skills 每日推荐 / Top Skills Daily
 - **更新：** 每天 09:00（Asia/Shanghai）推送一期，视频与文案同步更新
+- **网站：** [iskills.top](https://iskills.top)
 - **X：** [@ITopSkills](https://x.com/ITopSkills) —— 每期英文视频与文案同步发到 X
 - **核实：** 每期内容均从源码仓库页面实际核对，不编造链接与数据。
 
