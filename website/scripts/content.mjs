@@ -56,3 +56,19 @@ export function escapeHtml(value) {
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   })[char]);
 }
+
+export function latestXPost(entries) {
+  for (const { markdown } of [...entries].sort((a, b) => b.skill.episode - a.skill.episode)) {
+    let postId;
+    marked.walkTokens(marked.lexer(markdown), (token) => {
+      if (postId || token.type !== 'link') return;
+      let url;
+      try { url = new URL(token.href); } catch { return; }
+      if (url.protocol !== 'https:' || !['x.com', 'www.x.com', 'twitter.com', 'www.twitter.com'].includes(url.hostname.toLowerCase())) return;
+      const match = url.pathname.match(/^\/ITopSkills\/status\/([0-9]+)\/?$/i);
+      if (match) postId = match[1];
+    });
+    if (postId) return postId;
+  }
+  return null;
+}

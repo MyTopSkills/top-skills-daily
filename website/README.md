@@ -21,7 +21,7 @@ npx --yes serve dist
 - `scripts/content.mjs`：按语言解析并验证每期 Markdown 元数据，渲染和净化 Markdown。
 - `scripts/build.mjs`：验证中英文内容配对，生成 `dist/skills.json`、`dist/skills-zh.json`、静态详情页及站点资源；`scripts/i18n.mjs` 维护页面文案。
 - `src/`：原生 HTML、CSS 和 JavaScript；浏览器本地完成全文搜索、分类筛选和排序，筛选条件保存在 URL 中。
-- `src/x-updates.js`、`src/x-updates.css`：所有页面共用的 X 动态浮窗，仅在首次展开时加载 X 官方嵌入脚本；失败时提供账号链接，组件配色跟随系统明暗偏好。
+- `src/x-updates.js`、`src/x-updates.css`：所有页面共用的 X 动态浮窗，构建时按期数倒序从中文原文中选取最新的 `@ITopSkills` 帖子链接，帖子 ID 作为字符串写入页面；最新版尚未发布 X 帖子时使用更早一期。只在首次展开时加载 X 官方 Embedded Post 脚本；若没有帖子或加载失败，提供账号链接。组件配色跟随系统明暗偏好。
 - `tests/`：元数据及 Markdown 安全处理测试。
 - `dist/`：构建产物，不提交到 Git。
 

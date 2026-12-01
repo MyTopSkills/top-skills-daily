@@ -1,17 +1,24 @@
 const accountUrl = 'https://x.com/ITopSkills';
 const widgetUrl = 'https://platform.x.com/widgets.js';
+const postId = document.querySelector('meta[name="x-latest-post-id"]')?.content;
 const copy = document.documentElement.lang === 'zh-CN' ? {
   label: 'Latest Updates on X',
   close: '关闭 X 动态',
   loading: '正在加载 X 动态…',
   error: '暂时无法加载 X 动态，可能是网络或浏览器设置阻止了内容。',
   view: '前往 X 查看 ↗',
+  latest: '最新帖子',
+  all: '在 X 查看全部帖子 ↗',
+  missing: '暂无已收录的 X 帖子。',
 } : {
   label: 'Latest Updates on X',
   close: 'Close X updates',
   loading: 'Loading updates from X…',
   error: 'Unable to load updates. Your network or browser settings may be blocking X.',
   view: 'View on X ↗',
+  latest: 'Latest Post',
+  all: 'View all posts on X ↗',
+  missing: 'No X posts have been added yet.',
 };
 const xLogo = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.83L0 1.153h7.594l5.243 6.932zm-1.29 19.49h2.039L6.486 3.24H4.298z"/></svg>';
 
@@ -24,10 +31,11 @@ component.innerHTML = `
       <button class="x-updates__close" type="button" aria-label="${copy.close}">×</button>
     </header>
     <div class="x-updates__content">
+      <div class="x-updates__section-heading"><strong>${copy.latest}</strong><a href="${accountUrl}" target="_blank" rel="noopener noreferrer">${copy.all}</a></div>
       <div class="x-updates__status" role="status" aria-live="polite">
         <span class="x-updates__spinner" aria-hidden="true"></span><p>${copy.loading}</p>
       </div>
-      <div class="x-updates__timeline"></div>
+      <div class="x-updates__post"></div>
     </div>
     <footer class="x-updates__footer"><a href="${accountUrl}" target="_blank" rel="noopener noreferrer">Follow @ITopSkills ↗</a></footer>
   </section>
@@ -39,14 +47,14 @@ const panel = component.querySelector('.x-updates__panel');
 const toggle = component.querySelector('.x-updates__toggle');
 const close = component.querySelector('.x-updates__close');
 const status = component.querySelector('.x-updates__status');
-const timeline = component.querySelector('.x-updates__timeline');
+const post = component.querySelector('.x-updates__post');
 let started = false;
-let refreshTimeline;
+let refreshPost;
 
-function showError() {
+function showError(messageText = copy.error) {
   status.replaceChildren();
   const message = document.createElement('p');
-  message.textContent = copy.error;
+  message.textContent = messageText;
   const link = document.createElement('a');
   link.href = accountUrl;
   link.target = '_blank';
@@ -54,17 +62,22 @@ function showError() {
   link.textContent = copy.view;
   status.append(message, link);
   status.hidden = false;
-  timeline.hidden = true;
+  post.hidden = true;
 }
 
-function loadTimeline() {
+function loadPost() {
+  if (!postId || !/^[0-9]+$/.test(postId)) {
+    showError(copy.missing);
+    return;
+  }
+  const blockquote = document.createElement('blockquote');
+  blockquote.className = 'twitter-tweet';
+  blockquote.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   const anchor = document.createElement('a');
-  anchor.className = 'twitter-timeline';
-  anchor.href = 'https://x.com/ITopSkills?ref_src=twsrc%5Etfw';
-  anchor.textContent = 'Posts by ITopSkills';
-  anchor.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  anchor.dataset.height = '440';
-  timeline.append(anchor);
+  anchor.href = `${accountUrl}/status/${postId}`;
+  anchor.textContent = 'View post by ITopSkills';
+  blockquote.append(anchor);
+  post.append(blockquote);
 
   let settled = false;
   let expired = false;
@@ -79,7 +92,7 @@ function loadTimeline() {
     if (visible && style.display !== 'none' && bounds.width > 0 && bounds.height > 0) finish(true);
   }
   function watchFrame() {
-    const frame = timeline.querySelector('iframe');
+    const frame = post.querySelector('iframe');
     if (frame && frame !== observedFrame) {
       observedFrame = frame;
       frameLoaded = false;
@@ -88,7 +101,7 @@ function loadTimeline() {
     }
     checkFrame();
   }
-  refreshTimeline = () => {
+  refreshPost = () => {
     watchFrame();
     if (expired && !settled) finish(false);
   };
@@ -107,7 +120,7 @@ function loadTimeline() {
     if (success) status.hidden = true;
     else showError();
   }
-  observer.observe(timeline, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+  observer.observe(post, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
 
   function initialize() {
     if (settled) return;
@@ -121,7 +134,7 @@ function loadTimeline() {
         finish(false);
         return;
       }
-      twitter.widgets.load(timeline);
+      twitter.widgets.load(post);
       watchFrame();
     });
   }
@@ -151,9 +164,9 @@ function setOpen(open) {
   panel.inert = !open;
   if (open && !started) {
     started = true;
-    loadTimeline();
-  } else if (open && refreshTimeline) {
-    requestAnimationFrame(refreshTimeline);
+    loadPost();
+  } else if (open && refreshPost) {
+    requestAnimationFrame(refreshPost);
   }
 }
 

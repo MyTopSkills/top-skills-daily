@@ -1,7 +1,7 @@
 import { readdir, readFile, mkdir, writeFile, cp, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { escapeHtml, parseSkill, renderMarkdown } from './content.mjs';
+import { escapeHtml, latestXPost, parseSkill, renderMarkdown } from './content.mjs';
 import { messages } from './i18n.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -50,15 +50,15 @@ function seoLinks(enPath, zhPath, lang) {
   <link rel="alternate" hreflang="zh" href="${site}${zhPath}">`;
 }
 
-function renderHome(template, lang) {
-  const values = { ...messages[lang], links: seoLinks('/', '/zh/', lang) };
+function renderHome(template, lang, postId) {
+  const values = { ...messages[lang], postId: postId ?? '', links: seoLinks('/', '/zh/', lang) };
   return template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (!(key in values)) throw new Error(`Unknown template key: ${key}`);
     return key === 'links' ? values[key] : escapeHtml(values[key]);
   });
 }
 
-function renderDetail({ skill, markdown }, lang) {
+function renderDetail({ skill, markdown }, lang, postId) {
   const m = messages[lang];
   const slug = encodeURIComponent(skill.slug);
   const home = lang === 'en' ? '../../' : '../../../zh/';
@@ -70,6 +70,7 @@ function renderDetail({ skill, markdown }, lang) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escapeHtml(skill.summary)}">
+  <meta name="x-latest-post-id" content="${postId ?? ''}">
   <title>${escapeHtml(skill.name)} · Top Skills Daily</title>
   ${seoLinks(`/skills/${slug}/`, `/zh/skills/${slug}/`, lang)}
   <link rel="stylesheet" href="${rootPath}styles.css">
@@ -96,13 +97,15 @@ export async function build({ zhDir = resolve(root, '../skills'), enDir = resolv
     loadEntries(zhDir, 'zh'), loadEntries(enDir, 'en'), readFile(join(root, 'src/index.html'), 'utf8'),
   ]);
   validatePairs(zh, en);
+  const postId = latestXPost(zh);
+  if (!postId) console.warn('未找到 @ITopSkills 的帖子链接，X 浮窗将显示账号链接。');
 
   await rm(dist, { recursive: true, force: true });
   await mkdir(join(dist, 'zh'), { recursive: true });
   await Promise.all(['app.js', 'styles.css', 'x-updates.js', 'x-updates.css'].map((file) => cp(join(root, 'src', file), join(dist, file))));
   await Promise.all([
-    writeFile(join(dist, 'index.html'), renderHome(template, 'en')),
-    writeFile(join(dist, 'zh/index.html'), renderHome(template, 'zh')),
+    writeFile(join(dist, 'index.html'), renderHome(template, 'en', postId)),
+    writeFile(join(dist, 'zh/index.html'), renderHome(template, 'zh', postId)),
     writeFile(join(dist, 'skills.json'), JSON.stringify(en.map(({ skill }) => skill))),
     writeFile(join(dist, 'skills-zh.json'), JSON.stringify(zh.map(({ skill }) => skill))),
   ]);
@@ -110,7 +113,7 @@ export async function build({ zhDir = resolve(root, '../skills'), enDir = resolv
     for (const entry of entries) {
       const directory = join(dist, ...(lang === 'zh' ? ['zh'] : []), 'skills', entry.skill.slug);
       await mkdir(directory, { recursive: true });
-      await writeFile(join(directory, 'index.html'), renderDetail(entry, lang));
+      await writeFile(join(directory, 'index.html'), renderDetail(entry, lang, postId));
     }
   }
   console.log(`构建完成：${en.length} 对 Skills → ${dist}`);

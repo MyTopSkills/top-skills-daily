@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { parseSkill, renderMarkdown } from '../scripts/content.mjs';
+import { latestXPost, parseSkill, renderMarkdown } from '../scripts/content.mjs';
 import { build } from '../scripts/build.mjs';
 
 const example = `# 第 1 期 · Example（2026-10-24）
@@ -54,6 +54,19 @@ test('parses English metadata and validates fields and dates', () => {
   assert.throws(() => parseSkill(english, 'example.md', 'fr'), /Unsupported language/);
 });
 
+test('selects the most recent valid official post as a string', () => {
+  const entry = (episode, markdown) => ({ skill: { episode }, markdown });
+  const older = entry(38, '[X](https://x.com/ITopSkills/status/2127215268300742799)');
+  const newest = entry(39, '[X](https://x.com/ITopSkills/status/2127574711013900780?ref=site)');
+  assert.equal(latestXPost([older, newest]), '2127574711013900780');
+  assert.equal(latestXPost([entry(40, '未发布 X 帖'), older, newest]), '2127574711013900780');
+  assert.equal(latestXPost([entry(40, '[x](https://x.com/other/status/123)'), older]), '2127215268300742799');
+  assert.equal(latestXPost([entry(40, '[x](https://x.com/ITopSkills/status/123abc)')]), null);
+  assert.equal(latestXPost([entry(40, '[x](https://x.com.evil.example/ITopSkills/status/123)')]), null);
+  assert.equal(latestXPost([entry(40, '`https://x.com/ITopSkills/status/123`')]), null);
+  assert.equal(latestXPost([entry(40, 'https://x.com/ITopSkills/status/2127574711013900780')]), '2127574711013900780');
+});
+
 async function fixture(t) {
   const dir = await mkdtemp(join(tmpdir(), 'skills-site-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
@@ -70,6 +83,7 @@ async function fixture(t) {
 
 test('builds paired static routes, indexes and SEO links', async (t) => {
   const paths = await fixture(t);
+  await writeFile(join(paths.zhDir, 'example.md'), `${example}\n\n[X](https://x.com/ITopSkills/status/2127574711013900780)`);
   await build(paths);
   const [enIndex, zhIndex, enHome, zhHome, enDetail, zhDetail] = await Promise.all([
     readFile(join(paths.dist, 'skills.json'), 'utf8'),
@@ -94,10 +108,17 @@ test('builds paired static routes, indexes and SEO links', async (t) => {
   for (const html of [enHome, zhHome, enDetail, zhDetail]) {
     assert.match(html, /x-updates\.css/);
     assert.match(html, /x-updates\.js/);
+    assert.match(html, /<meta name="x-latest-post-id" content="2127574711013900780">/);
     assert.doesNotMatch(html, /platform\.x\.com\/widgets\.js/);
   }
   await readFile(join(paths.dist, 'x-updates.js'));
   await readFile(join(paths.dist, 'x-updates.css'));
+});
+
+test('builds without a post when none is available', async (t) => {
+  const paths = await fixture(t);
+  await build(paths);
+  assert.match(await readFile(join(paths.dist, 'index.html'), 'utf8'), /<meta name="x-latest-post-id" content="">/);
 });
 
 test('rejects duplicate episodes and mismatched translations before replacing output', async (t) => {
