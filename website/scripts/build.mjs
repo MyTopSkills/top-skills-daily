@@ -73,6 +73,8 @@ function renderDetail({ skill, markdown }, lang) {
   <title>${escapeHtml(skill.name)} · Top Skills Daily</title>
   ${seoLinks(`/skills/${slug}/`, `/zh/skills/${slug}/`, lang)}
   <link rel="stylesheet" href="${rootPath}styles.css">
+  <link rel="stylesheet" href="${rootPath}x-updates.css">
+  <script type="module" src="${rootPath}x-updates.js"></script>
 </head>
 <body>
   <header class="site-header"><div class="shell header-inner">
@@ -97,7 +99,7 @@ export async function build({ zhDir = resolve(root, '../skills'), enDir = resolv
 
   await rm(dist, { recursive: true, force: true });
   await mkdir(join(dist, 'zh'), { recursive: true });
-  await Promise.all(['app.js', 'styles.css'].map((file) => cp(join(root, 'src', file), join(dist, file))));
+  await Promise.all(['app.js', 'styles.css', 'x-updates.js', 'x-updates.css'].map((file) => cp(join(root, 'src', file), join(dist, file))));
   await Promise.all([
     writeFile(join(dist, 'index.html'), renderHome(template, 'en')),
     writeFile(join(dist, 'zh/index.html'), renderHome(template, 'zh')),

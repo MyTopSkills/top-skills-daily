@@ -91,6 +91,13 @@ test('builds paired static routes, indexes and SEO links', async (t) => {
   assert.match(zhDetail, /rel="canonical" href="https:\/\/iskills\.top\/zh\/skills\/example\/"/);
   assert.match(enDetail, /Searchable content/);
   assert.match(zhDetail, /这里可以搜索/);
+  for (const html of [enHome, zhHome, enDetail, zhDetail]) {
+    assert.match(html, /x-updates\.css/);
+    assert.match(html, /x-updates\.js/);
+    assert.doesNotMatch(html, /platform\.x\.com\/widgets\.js/);
+  }
+  await readFile(join(paths.dist, 'x-updates.js'));
+  await readFile(join(paths.dist, 'x-updates.css'));
 });
 
 test('rejects duplicate episodes and mismatched translations before replacing output', async (t) => {
