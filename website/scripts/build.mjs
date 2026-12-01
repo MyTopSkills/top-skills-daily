@@ -58,7 +58,7 @@ function renderHome(template, lang, postId) {
   });
 }
 
-function renderDetail({ skill, markdown }, lang, postId) {
+function renderDetail({ skill, markdown }, lang, postId, isSkillPost) {
   const m = messages[lang];
   const slug = encodeURIComponent(skill.slug);
   const home = lang === 'en' ? '../../' : '../../../zh/';
@@ -71,6 +71,7 @@ function renderDetail({ skill, markdown }, lang, postId) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escapeHtml(skill.summary)}">
   <meta name="x-latest-post-id" content="${postId ?? ''}">
+  <meta name="x-post-context" content="${isSkillPost ? 'skill' : 'latest'}">
   <title>${escapeHtml(skill.name)} · Top Skills Daily</title>
   ${seoLinks(`/skills/${slug}/`, `/zh/skills/${slug}/`, lang)}
   <link rel="stylesheet" href="${rootPath}styles.css">
@@ -98,6 +99,7 @@ export async function build({ zhDir = resolve(root, '../skills'), enDir = resolv
   ]);
   validatePairs(zh, en);
   const postId = latestXPost(zh);
+  const postBySlug = new Map(zh.map((entry) => [entry.skill.slug, latestXPost([entry])]));
   if (!postId) console.warn('未找到 @ITopSkills 的帖子链接，X 浮窗将显示账号链接。');
 
   await rm(dist, { recursive: true, force: true });
@@ -113,7 +115,8 @@ export async function build({ zhDir = resolve(root, '../skills'), enDir = resolv
     for (const entry of entries) {
       const directory = join(dist, ...(lang === 'zh' ? ['zh'] : []), 'skills', entry.skill.slug);
       await mkdir(directory, { recursive: true });
-      await writeFile(join(directory, 'index.html'), renderDetail(entry, lang, postId));
+      const skillPostId = postBySlug.get(entry.skill.slug);
+      await writeFile(join(directory, 'index.html'), renderDetail(entry, lang, skillPostId ?? postId, Boolean(skillPostId)));
     }
   }
   console.log(`构建完成：${en.length} 对 Skills → ${dist}`);

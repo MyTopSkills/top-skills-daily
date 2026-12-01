@@ -121,6 +121,39 @@ test('builds without a post when none is available', async (t) => {
   assert.match(await readFile(join(paths.dist, 'index.html'), 'utf8'), /<meta name="x-latest-post-id" content="">/);
 });
 
+test('home uses the latest post and both detail languages use their own or fall back', async (t) => {
+  const paths = await fixture(t);
+  const firstZh = `${example}\n\n[X](https://x.com/ITopSkills/status/2127215268300742799)`;
+  const secondZh = example.replace('第 1 期', '第 2 期');
+  const secondEn = english.replace('Ep. 1', 'Ep. 2');
+  await Promise.all([
+    writeFile(join(paths.zhDir, 'example.md'), firstZh),
+    writeFile(join(paths.zhDir, 'second.md'), secondZh),
+    writeFile(join(paths.enDir, 'second.md'), secondEn),
+  ]);
+  const assertPage = async (page, id, context) => {
+    const html = await readFile(join(paths.dist, page), 'utf8');
+    assert.match(html, new RegExp(`<meta name="x-latest-post-id" content="${id}">`));
+    if (context) assert.match(html, new RegExp(`<meta name="x-post-context" content="${context}">`));
+  };
+  await build(paths);
+  await Promise.all([
+    assertPage('index.html', '2127215268300742799'),
+    assertPage('skills/example/index.html', '2127215268300742799', 'skill'),
+    assertPage('zh/skills/second/index.html', '2127215268300742799', 'latest'),
+  ]);
+  await writeFile(join(paths.zhDir, 'second.md'), `${secondZh}\n\n[X](https://x.com/ITopSkills/status/2127574711013900780)`);
+  await build(paths);
+  await Promise.all([
+    assertPage('index.html', '2127574711013900780'),
+    assertPage('zh/index.html', '2127574711013900780'),
+    assertPage('skills/example/index.html', '2127215268300742799', 'skill'),
+    assertPage('zh/skills/example/index.html', '2127215268300742799', 'skill'),
+    assertPage('skills/second/index.html', '2127574711013900780', 'skill'),
+    assertPage('zh/skills/second/index.html', '2127574711013900780', 'skill'),
+  ]);
+});
+
 test('rejects duplicate episodes and mismatched translations before replacing output', async (t) => {
   const paths = await fixture(t);
   await build(paths);

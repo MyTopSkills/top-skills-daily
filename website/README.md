@@ -22,6 +22,7 @@ npx --yes serve dist
 - `scripts/build.mjs`：验证中英文内容配对，生成 `dist/skills.json`、`dist/skills-zh.json`、静态详情页及站点资源；`scripts/i18n.mjs` 维护页面文案。
 - `src/`：原生 HTML、CSS 和 JavaScript；浏览器本地完成全文搜索、分类筛选和排序，筛选条件保存在 URL 中。
 - `src/x-updates.js`、`src/x-updates.css`：所有页面共用的 X 动态浮窗，构建时按期数倒序从中文原文中选取最新的 `@ITopSkills` 帖子链接，帖子 ID 作为字符串写入页面；最新版尚未发布 X 帖子时使用更早一期。只在首次展开时加载 X 官方 Embedded Post 脚本；若没有帖子或加载失败，提供账号链接。组件配色跟随系统明暗偏好。
+- 首页显示最新已收录帖子；中英文详情页均优先显示该期中文原文中的帖子，没有对应帖子时回退到最新已收录帖子。
 - `tests/`：元数据及 Markdown 安全处理测试。
 - `dist/`：构建产物，不提交到 Git。
 
@@ -51,6 +52,8 @@ npx --yes serve dist
 3. Variables：`CLOUDFLARE_PAGES_PROJECT_NAME`，已创建的 Pages 项目名称。
 
 推送到 `main` 或在 `main` 手动触发 `.github/workflows/pages.yml` 会测试、构建并发布到生产环境；Pull Request 和其他分支的手动运行只执行测试和构建，不使用部署凭据。工作流固定以 `main` 作为生产分支；如仓库或 Pages 使用其他生产分支，请同步修改工作流中的触发分支、部署条件及 `--branch`。请勿在仓库中提交 API Token。
+
+每日内容生成和 X 发帖/链接写回由此工作流以外的流程负责。将真实帖子链接写入对应中文 Markdown 并推送到 `main` 后，此工作流构建时自动选取最新有效链接并部署，不需要手动修改帖子 ID、维护额外 JSON 或定时轮询。新一期必须同时有符合配对规则的中英文文档，否则构建不会部署。若由另一个 GitHub Actions 工作流使用默认 `GITHUB_TOKEN` 推送，GitHub 通常不会因此触发新的 `push` 工作流；需由上游流程使用适当授权的 GitHub App 安装令牌或个人访问令牌推送，或显式触发现有的 `workflow_dispatch`。参见 [GitHub 的工作流触发说明](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)。
 
 部署失败时，先检查上述配置是否设置在此仓库的 Actions **repository secrets / variables** 中，名称必须完全一致。项目名称属于 **Variables**，不是 Secrets；工作流没有配置 GitHub Environment，因此仅设置在 Environment 中的值不会传入。若出现 `CLOUDFLARE_API_TOKEN` 未设置或 `--project-name=` 为空，补齐配置后，在 GitHub Actions 中重新运行失败的工作流。配置检查只确认值非空；如果仍部署失败，请检查 Token 权限、账户 ID 和 Pages 项目名称是否匹配。
 

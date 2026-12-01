@@ -1,6 +1,7 @@
 const accountUrl = 'https://x.com/ITopSkills';
 const widgetUrl = 'https://platform.x.com/widgets.js';
 const postId = document.querySelector('meta[name="x-latest-post-id"]')?.content;
+const isSkillPost = document.querySelector('meta[name="x-post-context"]')?.content === 'skill';
 const copy = document.documentElement.lang === 'zh-CN' ? {
   label: 'Latest Updates on X',
   close: '关闭 X 动态',
@@ -8,6 +9,7 @@ const copy = document.documentElement.lang === 'zh-CN' ? {
   error: '暂时无法加载 X 动态，可能是网络或浏览器设置阻止了内容。',
   view: '前往 X 查看 ↗',
   latest: '最新帖子',
+  skillPost: '本期帖子',
   all: '在 X 查看全部帖子 ↗',
   missing: '暂无已收录的 X 帖子。',
 } : {
@@ -17,6 +19,7 @@ const copy = document.documentElement.lang === 'zh-CN' ? {
   error: 'Unable to load updates. Your network or browser settings may be blocking X.',
   view: 'View on X ↗',
   latest: 'Latest Post',
+  skillPost: "This Skill's Post",
   all: 'View all posts on X ↗',
   missing: 'No X posts have been added yet.',
 };
@@ -31,7 +34,7 @@ component.innerHTML = `
       <button class="x-updates__close" type="button" aria-label="${copy.close}">×</button>
     </header>
     <div class="x-updates__content">
-      <div class="x-updates__section-heading"><strong>${copy.latest}</strong><a href="${accountUrl}" target="_blank" rel="noopener noreferrer">${copy.all}</a></div>
+      <div class="x-updates__section-heading"><strong>${isSkillPost ? copy.skillPost : copy.latest}</strong><a href="${accountUrl}" target="_blank" rel="noopener noreferrer">${copy.all}</a></div>
       <div class="x-updates__status" role="status" aria-live="polite">
         <span class="x-updates__spinner" aria-hidden="true"></span><p>${copy.loading}</p>
       </div>
