@@ -1,6 +1,6 @@
 # Top Skills Daily 静态站点
 
-站点代码独立维护于本目录；`../skills/*.md` 是唯一的内容来源，构建过程只读取，不修改这些文件。无需后端、数据库或运行时 API。
+站点代码独立维护于本目录；`../skills/*.md`（中文）和 `../skills-en/*.md`（英文）是内容来源，构建过程只读取，不修改这些文件。英文内容由人工提供；在两种语言内容配齐前，构建和部署会失败。无需后端、数据库或运行时 API。
 
 ## 本地开发
 
@@ -18,13 +18,26 @@ npx --yes serve dist
 
 ## 架构与内容维护
 
-- `scripts/content.mjs`：解析并验证每期 Markdown 元数据，渲染和净化 Markdown。
-- `scripts/build.mjs`：读取所有 Skills，生成 `dist/skills.json`、静态详情页及站点资源。
+- `scripts/content.mjs`：按语言解析并验证每期 Markdown 元数据，渲染和净化 Markdown。
+- `scripts/build.mjs`：验证中英文内容配对，生成 `dist/skills.json`、`dist/skills-zh.json`、静态详情页及站点资源；`scripts/i18n.mjs` 维护页面文案。
 - `src/`：原生 HTML、CSS 和 JavaScript；浏览器本地完成全文搜索、分类筛选和排序，筛选条件保存在 URL 中。
 - `tests/`：元数据及 Markdown 安全处理测试。
 - `dist/`：构建产物，不提交到 Git。
 
-新增一期只需按现有格式添加 `skills/*.md`：文件名使用小写字母、数字和连字符；标题包含期数、名称及日期，并包含「源码仓库」「分类」「推荐日期」「一句话定位」字段。构建会拒绝缺失字段、重复期数、错误日期及无效仓库链接。分类直接来源于文档，无需维护额外映射。搜索索引包含正文；详情页呈现完整 Markdown。原文中的星数等数据为推荐当日记录，并非实时数据。
+默认首页 `/` 和详情页 `/skills/<slug>/` 为英文；中文首页 `/zh/`，详情页 `/zh/skills/<slug>/`。页眉语言链接指向同一期的另一版本；首页切换保留查询参数。分类名直接来自各语言文档，不做翻译映射：切换时若原分类名不存在，将保留筛选值并显示空结果，可清除筛选或选择目标语言的分类。两种语言的页面都有 canonical 和 hreflang 链接。
+
+新增一期需要同时添加 `skills/<slug>.md` 和人工翻译的 `skills-en/<slug>.md`：slug 仅使用小写字母、数字和连字符；两边期数、slug、日期和源码仓库链接必须完全一致。中文格式保持不变；英文格式如下：
+
+```md
+# Ep. 39 · craft-anything (2026-12-01)
+
+**Repository:** https://github.com/storytold/craft-anything
+**Category:** Coding & Productivity
+**Date:** 2026-12-01
+**Summary:** Human-written English summary.
+```
+
+英文分类按正文选择 `Coding & Productivity`、`Design & UI`、`Security & Auditing`、`Search, Data & Reverse Engineering`、`Official Collections & Specials` 或 `Other`。构建会拒绝缺失字段、重复期数、两边期数不一致、配对字段不一致、错误日期及无效仓库链接。搜索索引包含正文；详情页呈现完整 Markdown。原文中的星数等数据为推荐当日记录，并非实时数据。
 
 ## Cloudflare Pages 自动发布
 
@@ -37,5 +50,7 @@ npx --yes serve dist
 3. Variables：`CLOUDFLARE_PAGES_PROJECT_NAME`，已创建的 Pages 项目名称。
 
 推送到 `main` 或在 `main` 手动触发 `.github/workflows/pages.yml` 会测试、构建并发布到生产环境；Pull Request 和其他分支的手动运行只执行测试和构建，不使用部署凭据。工作流固定以 `main` 作为生产分支；如仓库或 Pages 使用其他生产分支，请同步修改工作流中的触发分支、部署条件及 `--branch`。请勿在仓库中提交 API Token。
+
+部署失败时，先检查上述配置是否设置在此仓库的 Actions **repository secrets / variables** 中，名称必须完全一致。项目名称属于 **Variables**，不是 Secrets；工作流没有配置 GitHub Environment，因此仅设置在 Environment 中的值不会传入。若出现 `CLOUDFLARE_API_TOKEN` 未设置或 `--project-name=` 为空，补齐配置后，在 GitHub Actions 中重新运行失败的工作流。配置检查只确认值非空；如果仍部署失败，请检查 Token 权限、账户 ID 和 Pages 项目名称是否匹配。
 
 参考：[Cloudflare Pages Direct Upload CI 文档](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/)。

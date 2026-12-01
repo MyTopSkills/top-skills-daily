@@ -1,25 +1,26 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="{{htmlLang}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="每天发现一个值得关注的 AI Agent Skill。浏览、搜索和筛选精选技能。">
-  <title>Top Skills Daily · 每天发现一个好技能</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.js"></script>
+  <meta name="description" content="{{description}}">
+  <title>{{title}}</title>
+  {{links}}
+  <link rel="stylesheet" href="{{root}}styles.css">
+  <script type="module" src="{{root}}app.js"></script>
 </head>
 <body>
   <header class="site-header"><div class="shell header-inner">
-    <a class="brand" href="./"><span class="brand-mark">✳</span><span>TOP SKILLS <small>DAILY</small></span></a>
-    <nav class="header-nav" aria-label="主导航"><a href="#catalog">技能目录</a><a href="https://github.com/MyTopSkills/top-skills-daily" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+    <a class="brand" href="{{home}}"><span class="brand-mark">✳</span><span>TOP SKILLS <small>DAILY</small></span></a>
+    <nav class="header-nav" aria-label="{{navigation}}"><a href="#catalog">{{catalogNav}}</a><a href="https://github.com/MyTopSkills/top-skills-daily" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a id="language-switch" href="{{alternate}}" lang="{{otherLang}}" hreflang="{{otherLang}}">{{switchLabel}}</a></nav>
   </div></header>
   <main>
     <section class="hero"><div class="shell hero-inner">
       <div class="hero-copy">
         <p class="eyebrow"><span class="dot"></span> YOUR DAILY DOSE OF AGENT SKILLS</p>
-        <h1>好技能，<br><em>每天发现一点。</em></h1>
-        <p class="hero-description">为你的 AI Agent 找到更趁手的工具。<br>每天精选一个值得关注的 Skill，少一点搜索，多一点创造。</p>
-        <a class="button-dark" href="#catalog">探索技能目录 <span>↘</span></a>
+        <h1>{{heroFirst}}<br><em>{{heroSecond}}</em></h1>
+        <p class="hero-description">{{heroDescription}}</p>
+        <a class="button-dark" href="#catalog">{{explore}} <span>↘</span></a>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
@@ -30,20 +31,20 @@
     </div></section>
     <section class="catalog shell" id="catalog">
       <div class="section-heading">
-        <div><p class="eyebrow">THE COLLECTION / 精选目录</p><h2>找到你的下一个技能<span class="accent">.</span></h2></div>
-        <p class="section-note">从创意设计到开发工作流，<br>总有一个能帮你打开新思路。</p>
+        <div><p class="eyebrow">{{collection}}</p><h2>{{catalogTitle}}<span class="accent">.</span></h2></div>
+        <p class="section-note">{{sectionNote}}</p>
       </div>
       <div class="toolbar">
-        <label class="search-wrap"><span aria-hidden="true">⌕</span><span class="sr-only">搜索技能</span><input id="search" type="search" placeholder="搜索名称、描述或正文..." autocomplete="off"><kbd>/</kbd></label>
-        <label class="sort-wrap"><span>排序</span><select id="sort"><option value="newest">最新推荐</option><option value="oldest">最早推荐</option><option value="name">名称 A–Z</option></select></label>
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><span class="sr-only">{{searchLabel}}</span><input id="search" type="search" placeholder="{{searchPlaceholder}}" autocomplete="off"><kbd>/</kbd></label>
+        <label class="sort-wrap"><span>{{sort}}</span><select id="sort"><option value="newest">{{newest}}</option><option value="oldest">{{oldest}}</option><option value="name">{{nameSort}}</option></select></label>
       </div>
-      <div class="category-row"><span class="filter-label">分类</span><div id="categories" class="categories" aria-label="按分类筛选"></div></div>
-      <div class="results-heading"><p id="results" role="status" aria-live="polite">正在加载技能...</p><span>CURATED FOR YOU ✳</span></div>
+      <div class="category-row"><span class="filter-label">{{category}}</span><div id="categories" class="categories" aria-label="{{filterCategories}}"></div></div>
+      <div class="results-heading"><p id="results" role="status" aria-live="polite">{{loading}}</p><span>CURATED FOR YOU ✳</span></div>
       <div id="cards" class="cards"></div>
-      <div id="empty" class="empty" hidden><span>✳</span><h3>没有找到匹配的技能</h3><p>试试其他关键词或分类，换个方向探索。</p><button id="reset" type="button">清除筛选 ↗</button></div>
-      <noscript><p class="notice">技能目录需要 JavaScript。你仍可在 <a href="https://github.com/MyTopSkills/top-skills-daily/tree/main/skills">GitHub</a> 阅读全部内容。</p></noscript>
+      <div id="empty" class="empty" hidden><span>✳</span><h3>{{emptyTitle}}</h3><p>{{emptyDescription}}</p><button id="reset" type="button">{{clear}}</button></div>
+      <noscript><p class="notice">{{noScript}} <a href="https://github.com/MyTopSkills/top-skills-daily/tree/main/{{sourceDir}}">GitHub</a>.</p></noscript>
     </section>
   </main>
-  <footer class="footer"><div class="shell footer-inner"><span>✳ TOP SKILLS DAILY</span><span>每天发现一个好技能。<br><small>推荐数据以各期发布时为准。</small></span><a href="https://github.com/MyTopSkills/top-skills-daily" target="_blank" rel="noopener noreferrer">VIEW ON GITHUB ↗</a></div></footer>
+  <footer class="footer"><div class="shell footer-inner"><span>✳ TOP SKILLS DAILY</span><span>{{footer}}<br><small>{{footerNote}}</small></span><a href="https://github.com/MyTopSkills/top-skills-daily" target="_blank" rel="noopener noreferrer">VIEW ON GITHUB ↗</a></div></footer>
 </body>
 </html>
