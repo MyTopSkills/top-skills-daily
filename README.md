@@ -4,6 +4,8 @@
 
 A daily pick of the newest and hottest AI agent skills — one episode every day at 09:00 Asia/Shanghai.
 
+静态网站的开发、构建和 Cloudflare Pages 部署说明见 [website/README.md](website/README.md)。
+
 - **系列：** Top Skills 每日推荐 / Top Skills Daily
 - **更新：** 每天 09:00（Asia/Shanghai）推送一期，视频与文案同步更新
 - **X：** [@ITopSkills](https://x.com/ITopSkills) —— 每期英文视频与文案同步发到 X
