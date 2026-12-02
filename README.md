@@ -12,11 +12,11 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 
 ## 说明
 
-本仓库收录第 1–39 期（2026-10-24 至 2026-12-01），每期一页见 `skills/` 目录。
+本仓库收录第 1–40 期（2026-10-24 至 2026-12-02），每期一页见 `skills/` 目录。
 星数等热度数据为**推荐当日实测**（以每页标注的推荐日期为准），星数会持续增长，请以仓库页面实时数据为准。
 视频文件不随仓库分发：每期中英文 54 秒竖屏视频见 X 帖（下表“视频”栏链接）与抖音 / YouTube（作者手动发布）。
 
-分类统计：编程提效与方法论（12 期）、设计与 UI（11 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（6 期）、其他（1 期）
+分类统计：编程提效与方法论（12 期）、设计与 UI（11 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（6 期）、其他（2 期）
 
 ## 分类索引
 
@@ -61,6 +61,7 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 | 37 | 2026-11-29 | [stageshow](skills/stageshow.md) | X 设计总监把自己做产品演示图的一百个小决定写成了 skill：让 coding agent 做出像真产品一样的假 UI——静态图或带光标的循环小动画，做完自己拍片检查哪里穿帮。 | 设计与 UI | [源码](https://github.com/benjitaylor/skills) | [X 帖](https://x.com/ITopSkills/status/2126849950755557843) |
 | 38 | 2026-11-30 | [planning-with-files](skills/planning-with-files.md) | 给 coding agent 的“硬盘式工作记忆”：计划、发现与进度写进三个 Markdown 文件，/clear、崩溃、上下文压缩之后，新会话照样从当前阶段接着干。 | 编程提效与方法论 | [源码](https://github.com/OthmanAdi/planning-with-files) | [X 帖](https://x.com/ITopSkills/status/2127215268300742799) |
 | 39 | 2026-12-01 | [craft-anything](skills/craft-anything.md) | 看懂任何软件、再让 AI 照着做一个的纯 Rust 开源引擎：指着任意网站、App 或游戏说一句想要什么，它先用真凭实据拆解原作，再让 coding agent 从零重建、逐项比对打磨到像为止。 | 编程提效与方法论 | [源码](https://github.com/storytold/craft-anything) | [X 帖](https://x.com/ITopSkills/status/2127574711013900780) |
+| 40 | 2026-12-02 | [autoclip](skills/autoclip.md) | 开源 AI 视频剪辑桌面工具：一个链接、一键出片——把播客、访谈、课程等长视频自动剪成短视频，字幕、封面和发布文案一次给齐，本地运行、零订阅，还自带 MCP 服务器让 AI agent 直接帮你剪片。 | 其他 | [源码](https://github.com/zhouxiaoka/autoclip) | [X 帖](https://x.com/ITopSkills/status/2127938645914988826) |
 
 ## 持续维护
 
