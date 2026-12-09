@@ -12,11 +12,11 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 
 ## 说明
 
-本仓库收录第 1–46 期（2026-10-24 至 2026-12-08），每期一页见 `skills/` 目录。
+本仓库收录第 1–47 期（2026-10-24 至 2026-12-09），每期一页见 `skills/` 目录。
 星数等热度数据为**推荐当日实测**（以每页标注的推荐日期为准），星数会持续增长，请以仓库页面实时数据为准。
 视频文件不随仓库分发：每期中英文 54 秒竖屏视频见 X 帖（下表“视频”栏链接）与抖音 / YouTube（作者手动发布）。
 
-分类统计：编程提效与方法论（14 期）、设计与 UI（13 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（6 期）、其他（4 期）
+分类统计：编程提效与方法论（14 期）、设计与 UI（14 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（6 期）、其他（4 期）
 
 ## 分类索引
 
@@ -68,6 +68,7 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 | 44 | 2026-12-06 | [unslop-anything](skills/unslop-anything.md) | 你的 App 一眼像 AI 做的，梵高都看出来了——一个给界面看病的 AI 医生：先读 500 万条用户差评定规矩，再按 37 条规则给你的 App 诊断、打分、开方、复查。 | 设计与 UI | [源码](https://github.com/erkamyaman/unslop-anything) | [X 帖](https://x.com/ITopSkills/status/2129387219517681969) |
 | 45 | 2026-12-07 | [visualize](skills/visualize.md) | 一句话就能变出会动的 3D 讲解，图还经过双重验算——喷气发动机、光刻机、火箭，都能转着讲，还带配音。 | 其他 | [源码](https://github.com/Aaryan1524/Visualize) | [X 帖](https://x.com/ITopSkills/status/2129751793404174341) |
 | 46 | 2026-12-08 | [icm-architect](skills/icm-architect.md) | 文件夹就是智能体的架构——不用多智能体框架，一个 agent 在对的时间读对的文件，就能顶一个框架的活。 | 编程提效与方法论 | [源码](https://github.com/RinDig/icm-architect) | [X 帖](https://x.com/ITopSkills/status/2130110699409899638) |
+| 47 | 2026-12-09 | [awesome-design-md](skills/awesome-design-md.md) | 复制大厂设计，让 AI 照着画——一个 DESIGN.md 文件，就把整套设计语言搬进你的项目。 | 设计与 UI | [源码](https://github.com/VoltAgent/awesome-design-md) | [X 帖](https://x.com/ITopSkills/status/2130470630017687697) |
 
 ## 持续维护
 
