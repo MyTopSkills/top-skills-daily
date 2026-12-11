@@ -145,7 +145,7 @@ node skills/pixelcore/scripts/selftest.mjs
 
 ## 视频与发布 (Video & publishing)
 
-- X: not posted yet (posting failed on 2026-12-10: the Post button kept spinning without submitting; the draft is ready for a manual post — the link will be added here after it goes out)
+- X: [View post](https://x.com/ITopSkills/status/2130909793946931576) (@ITopSkills, with the 54-second English video)
 - 抖音 / YouTube：由作者手动发布 (video files are not distributed with the repo)
 
 *This page is translated from the 2026-12-10 daily report; star counts and other heat figures are measured on the recommendation date (2026-12-10) and keep growing — check the repo page for live numbers.*
