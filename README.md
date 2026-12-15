@@ -12,11 +12,11 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 
 ## 说明
 
-本仓库收录第 1–49 期（2026-10-24 至 2026-12-11），每期一页见 `skills/` 目录。
+本仓库收录第 1–53 期（2026-10-24 至 2026-12-15），每期一页见 `skills/` 目录。
 星数等热度数据为**推荐当日实测**（以每页标注的推荐日期为准），星数会持续增长，请以仓库页面实时数据为准。
 视频文件不随仓库分发：每期中英文 54 秒竖屏视频见 X 帖（下表“视频”栏链接）与抖音 / YouTube（作者手动发布）。
 
-分类统计：编程提效与方法论（14 期）、设计与 UI（16 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（6 期）、其他（4 期）
+分类统计：编程提效与方法论（15 期）、设计与 UI（19 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（6 期）、其他（4 期）
 
 ## 分类索引
 
@@ -71,6 +71,10 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 | 47 | 2026-12-09 | [awesome-design-md](skills/awesome-design-md.md) | 复制大厂设计，让 AI 照着画——一个 DESIGN.md 文件，就把整套设计语言搬进你的项目。 | 设计与 UI | [源码](https://github.com/VoltAgent/awesome-design-md) | [X 帖](https://x.com/ITopSkills/status/2130470630017687697) |
 | 48 | 2026-12-10 | [pixelcore](skills/pixelcore.md) | 一句话让 agent 画出会发光的像素画——游戏、循环动画、像素海报，都不用一张贴图，全靠算出来的光。 | 设计与 UI | [源码](https://github.com/xikhar/pixelcore) | [X 帖](https://x.com/ITopSkills/status/2130909793946931576) |
 | 49 | 2026-12-11 | [HyperFrames](skills/hyperframes.md) | 写 HTML，就能剪出 MP4——不用时间线、不用 React，agent 直接把网页写成一支确定性的视频。 | 设计与 UI | [源码](https://github.com/heygen-com/hyperframes) | [X 帖](https://x.com/ITopSkills/status/2131199781473230890) |
+| 50 | 2026-12-12 | [context-mode](skills/context-mode.md) | 工具输出别再塞爆上下文——本地沙盒里算完，只把答案给 agent，99% 字节留在你自己机器上。 | 编程提效与方法论 | [源码](https://github.com/mksglu/context-mode) | [X 帖](https://x.com/ITopSkills/status/2131557910853673079) |
+| 51 | 2026-12-13 | [langcore-live2d-studio](skills/langcore-live2d-studio.md) | 一张设定图拆成 47 层，浏览器里的角色跟着你眨眼转头——零 SDK 的 WebGL2 Live2D 工作台，还附带让 agent 端到端复现的完整 skill。 | 设计与 UI | [源码](https://github.com/Misakago/langcore-live2d-studio) | [X 帖](https://x.com/ITopSkills/status/2131922322667835502) |
+| 52 | 2026-12-14 | [ai-studio-skill](skills/ai-studio-skill.md) | 滚动一下，网页开始演戏——免费 Claude skill，拿 9 个真实成品网站的完整源码打底，做出滚动驱动的电影式页面，还带五点截图验收。 | 设计与 UI | [源码](https://github.com/scrolltide/ai-studio-skill) | [X 帖](https://x.com/ITopSkills/status/2132283103536390490) |
+| 53 | 2026-12-15 | [explainer-video](skills/explainer-video.md) | 132 种爆款风格，一句话出片——Vox、Kurzgesagt 等 100+ 个爆款讲解频道风格纯代码复刻，本地渲染 1080p 成片，API 费 0 美元。 | 设计与 UI | [源码](https://github.com/doorlessai/explainer-video) | [X 帖](https://x.com/ITopSkills/status/2132646009062953416) |
 
 ## 持续维护
 
