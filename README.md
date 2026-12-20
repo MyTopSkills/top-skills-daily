@@ -12,11 +12,11 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 
 ## 说明
 
-本仓库收录第 1–53 期（2026-10-24 至 2026-12-15），每期一页见 `skills/` 目录。
+本仓库收录第 1–58 期（2026-10-24 至 2026-12-20），每期一页见 `skills/` 目录。
 星数等热度数据为**推荐当日实测**（以每页标注的推荐日期为准），星数会持续增长，请以仓库页面实时数据为准。
 视频文件不随仓库分发：每期中英文 54 秒竖屏视频见 X 帖（下表“视频”栏链接）与抖音 / YouTube（作者手动发布）。
 
-分类统计：编程提效与方法论（15 期）、设计与 UI（19 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（6 期）、其他（4 期）
+分类统计：编程提效与方法论（15 期）、设计与 UI（22 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（6 期）、其他（6 期）
 
 ## 分类索引
 
@@ -75,6 +75,13 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 | 51 | 2026-12-13 | [langcore-live2d-studio](skills/langcore-live2d-studio.md) | 一张设定图拆成 47 层，浏览器里的角色跟着你眨眼转头——零 SDK 的 WebGL2 Live2D 工作台，还附带让 agent 端到端复现的完整 skill。 | 设计与 UI | [源码](https://github.com/Misakago/langcore-live2d-studio) | [X 帖](https://x.com/ITopSkills/status/2131922322667835502) |
 | 52 | 2026-12-14 | [ai-studio-skill](skills/ai-studio-skill.md) | 滚动一下，网页开始演戏——免费 Claude skill，拿 9 个真实成品网站的完整源码打底，做出滚动驱动的电影式页面，还带五点截图验收。 | 设计与 UI | [源码](https://github.com/scrolltide/ai-studio-skill) | [X 帖](https://x.com/ITopSkills/status/2132283103536390490) |
 | 53 | 2026-12-15 | [explainer-video](skills/explainer-video.md) | 132 种爆款风格，一句话出片——Vox、Kurzgesagt 等 100+ 个爆款讲解频道风格纯代码复刻，本地渲染 1080p 成片，API 费 0 美元。 | 设计与 UI | [源码](https://github.com/doorlessai/explainer-video) | [X 帖](https://x.com/ITopSkills/status/2132646009062953416) |
+| 54 | 2026-12-16 | [blender-skills](skills/blender-skills.md) | 95 个技能，指挥 Blender——一句话派活，director 自动拆任务，经 MCP 直接在 Blender 里建模、绑骨、导出到游戏引擎。 | 设计与 UI | [源码](https://github.com/arjun988/blender-skills) | [X 帖](https://x.com/ITopSkills/status/2134458022860919046) |
+| 55 | 2026-12-17 | [Popost](skills/popost.md) | 爆款链接，贴上就复刻——14 个平台爆款视频/图文贴给 agent，拆钩子结构节奏，用你的内容做一版，成品 + 可编辑工程一起交付。 | 设计与 UI | [源码](https://github.com/PopostAI/popost) | [X 帖](https://x.com/ITopSkills/status/2134458274695217552) |
+| 56 | 2026-12-18 | [Humanizer](skills/humanizer.md) | AI 腔，一键洗掉——把 AI 写的英文稿改得像你自己写的：查 26 种 AI 写作套路，还能喂你两三段旧文匹配你的语气。 | 其他 | [源码](https://github.com/blader/humanizer) | [X 帖](https://x.com/ITopSkills/status/2134458444946063394) |
+
+| 57 | 2026-12-19 | [Taste Skill](skills/taste-skill.md) | AI 做的站为啥都一个样？给它一份简报和你的素材，它选版式、写文案、再到浏览器里验一遍——网站、作品集、仪表盘都行。 | 设计与 UI | [源码](https://github.com/Leonxlnx/taste-skill) | [X 帖](https://x.com/ITopSkills/status/2134458601771253869) |
+
+| 58 | 2026-12-20 | [ffmpeg-skill](skills/ffmpeg-skill.md) | AI 剪视频为啥总翻车？给编码 agent 装一个本地视频编辑器：41 个 FFmpeg 工具，剪切、字幕、响度、各平台尺寸全包，剪完自己探查成片验证——不上云、不用 API key。 | 其他 | [源码](https://github.com/kajisho5/ffmpeg-skill) | [X 帖](https://x.com/ITopSkills/status/2134458760097890438) |
 
 ## 持续维护
 
