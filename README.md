@@ -12,11 +12,11 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 
 ## 说明
 
-本仓库收录第 1–60 期（2026-10-24 至 2026-12-22），每期一页见 `skills/` 目录。
+本仓库收录第 1–61 期（2026-10-24 至 2026-12-23），每期一页见 `skills/` 目录。
 星数等热度数据为**推荐当日实测**（以每页标注的推荐日期为准），星数会持续增长，请以仓库页面实时数据为准。
 视频文件不随仓库分发：每期中英文 54 秒竖屏视频见 X 帖（下表“视频”栏链接）与抖音 / YouTube（作者手动发布）。
 
-分类统计：编程提效与方法论（16 期）、设计与 UI（22 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（6 期）、其他（7 期）
+分类统计：编程提效与方法论（16 期）、设计与 UI（23 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（6 期）、其他（7 期）
 
 ## 分类索引
 
@@ -84,6 +84,7 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 | 58 | 2026-12-20 | [ffmpeg-skill](skills/ffmpeg-skill.md) | AI 剪视频为啥总翻车？给编码 agent 装一个本地视频编辑器：41 个 FFmpeg 工具，剪切、字幕、响度、各平台尺寸全包，剪完自己探查成片验证——不上云、不用 API key。 | 其他 | [源码](https://github.com/kajisho5/ffmpeg-skill) | [X 帖](https://x.com/ITopSkills/status/2134458760097890438) |
 | 59 | 2026-12-21 | [agent-skills](skills/agent-skills.md) | AI 写代码为啥总翻车？Addy Osmani 把资深工程师的全流程纪律装成 26 个技能：定义→计划→构建→验证→审查→发布，每一步都有验证门槛，没证据不算完成。 | 编程提效与方法论 | [源码](https://github.com/addyosmani/agent-skills) | [X 帖](https://x.com/ITopSkills/status/2134819117769318738) |
 | 60 | 2026-12-22 | [Freefall](skills/freefall.md) | 说话，它就点——开源的语音+屏幕 agent，任意模型都能驱动，你话还没说完它已经开始在你的电脑上点击打字，号称 OpenAI Skydive 的头号开源替代。 | 其他 | [源码](https://github.com/walidboulanouar/freefall) | [X 帖](https://x.com/ITopSkills/status/2135188962272477493) |
+| 61 | 2026-12-23 | [Cinetic](skills/cinetic.md) | 给 coding agent 一份简报，它给你一支电影感发布片——写脚本、做动画、卡音乐、验成片，最后交付影片和能改的源码。 | 设计与 UI | [源码](https://github.com/Leonxlnx/cinetic) | [X 帖](https://x.com/ITopSkills/status/2135543164748411370) |
 
 ## 持续维护
 
