@@ -12,11 +12,11 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 
 ## 说明
 
-本仓库收录第 1–61 期（2026-10-24 至 2026-12-23），每期一页见 `skills/` 目录。
+本仓库收录第 1–63 期（2026-10-24 至 2026-12-25），每期一页见 `skills/` 目录。
 星数等热度数据为**推荐当日实测**（以每页标注的推荐日期为准），星数会持续增长，请以仓库页面实时数据为准。
 视频文件不随仓库分发：每期中英文 54 秒竖屏视频见 X 帖（下表“视频”栏链接）与抖音 / YouTube（作者手动发布）。
 
-分类统计：编程提效与方法论（16 期）、设计与 UI（23 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（6 期）、其他（7 期）
+分类统计：编程提效与方法论（16 期）、设计与 UI（24 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（6 期）、其他（8 期）
 
 ## 分类索引
 
@@ -85,6 +85,9 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 | 59 | 2026-12-21 | [agent-skills](skills/agent-skills.md) | AI 写代码为啥总翻车？Addy Osmani 把资深工程师的全流程纪律装成 26 个技能：定义→计划→构建→验证→审查→发布，每一步都有验证门槛，没证据不算完成。 | 编程提效与方法论 | [源码](https://github.com/addyosmani/agent-skills) | [X 帖](https://x.com/ITopSkills/status/2134819117769318738) |
 | 60 | 2026-12-22 | [Freefall](skills/freefall.md) | 说话，它就点——开源的语音+屏幕 agent，任意模型都能驱动，你话还没说完它已经开始在你的电脑上点击打字，号称 OpenAI Skydive 的头号开源替代。 | 其他 | [源码](https://github.com/walidboulanouar/freefall) | [X 帖](https://x.com/ITopSkills/status/2135188962272477493) |
 | 61 | 2026-12-23 | [Cinetic](skills/cinetic.md) | 给 coding agent 一份简报，它给你一支电影感发布片——写脚本、做动画、卡音乐、验成片，最后交付影片和能改的源码。 | 设计与 UI | [源码](https://github.com/Leonxlnx/cinetic) | [X 帖](https://x.com/ITopSkills/status/2135543164748411370) |
+| 62 | 2026-12-24 | [Humanoit](skills/humanoit.md) | 不用装 Unreal，一个浏览器标签页就能捏完整个人——开源 3D 角色编辑器雕身体脸型、梳头发、做衣服、摆动画，还带 12 个 agent skills 和本地 MCP，AI 助手直接进编辑器帮你拟合角色。 | 设计与 UI | [源码](https://github.com/azakhary/humanoit) | [X 帖](https://x.com/ITopSkills/status/2135905131099258890) |
+
+| 63 | 2026-12-25 | [Paywall Expert](skills/paywall-expert.md) | 付费墙涨价到底赚不赚，别拍脑袋——Adapty 团队出的 Claude Code skill，专给订阅 App 的付费墙和定价下裁决：上线、观望、回滚还是先修，并把背后的钱算给你看。 | 其他 | [源码](https://github.com/adaptyteam/paywall-expert) | [X 帖](https://x.com/ITopSkills/status/2136266950846058844) |
 
 ## 持续维护
 
