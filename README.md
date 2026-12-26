@@ -12,11 +12,11 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 
 ## 说明
 
-本仓库收录第 1–63 期（2026-10-24 至 2026-12-25），每期一页见 `skills/` 目录。
+本仓库收录第 1–64 期（2026-10-24 至 2026-12-26），每期一页见 `skills/` 目录。
 星数等热度数据为**推荐当日实测**（以每页标注的推荐日期为准），星数会持续增长，请以仓库页面实时数据为准。
 视频文件不随仓库分发：每期中英文 54 秒竖屏视频见 X 帖（下表“视频”栏链接）与抖音 / YouTube（作者手动发布）。
 
-分类统计：编程提效与方法论（16 期）、设计与 UI（24 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（6 期）、其他（8 期）
+分类统计：编程提效与方法论（16 期）、设计与 UI（24 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（7 期）、其他（8 期）
 
 ## 分类索引
 
@@ -88,6 +88,8 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 | 62 | 2026-12-24 | [Humanoit](skills/humanoit.md) | 不用装 Unreal，一个浏览器标签页就能捏完整个人——开源 3D 角色编辑器雕身体脸型、梳头发、做衣服、摆动画，还带 12 个 agent skills 和本地 MCP，AI 助手直接进编辑器帮你拟合角色。 | 设计与 UI | [源码](https://github.com/azakhary/humanoit) | [X 帖](https://x.com/ITopSkills/status/2135905131099258890) |
 
 | 63 | 2026-12-25 | [Paywall Expert](skills/paywall-expert.md) | 付费墙涨价到底赚不赚，别拍脑袋——Adapty 团队出的 Claude Code skill，专给订阅 App 的付费墙和定价下裁决：上线、观望、回滚还是先修，并把背后的钱算给你看。 | 其他 | [源码](https://github.com/adaptyteam/paywall-expert) | [X 帖](https://x.com/ITopSkills/status/2136266950846058844) |
+
+| 64 | 2026-12-26 | [Gemini DemoLab](skills/gemini-demolab.md) | 谷歌 Gemini 团队亲手做、亲手测的 4 个 AI Skill：深度研究盲测九成以上被选中，前端设计 67% 赢裸奔版，还有滚动视差故事站和研究配图——昨天 GitHub 热榜第 2，今天 10,198 星。 | 官方合集与专项 | [源码](https://github.com/google-gemini/demolab) | [X 帖](https://x.com/ITopSkills/status/2136630728775422362) |
 
 ## 持续维护
 
