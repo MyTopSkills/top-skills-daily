@@ -12,11 +12,11 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 
 ## 说明
 
-本仓库收录第 1–68 期（2026-10-24 至 2026-12-30），每期一页见 `skills/` 目录。
+本仓库收录第 1–69 期（2026-10-24 至 2026-12-31），每期一页见 `skills/` 目录。
 星数等热度数据为**推荐当日实测**（以每页标注的推荐日期为准），星数会持续增长，请以仓库页面实时数据为准。
 视频文件不随仓库分发：每期中英文 54 秒竖屏视频见 X 帖（下表“视频”栏链接）与抖音 / YouTube（作者手动发布）。
 
-分类统计：编程提效与方法论（16 期）、设计与 UI（24 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（7 期）、其他（12 期）
+分类统计：编程提效与方法论（16 期）、设计与 UI（25 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（7 期）、其他（12 期）
 
 ## 分类索引
 
@@ -95,6 +95,7 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 | 66 | 2026-12-28 | [Agent Sprite Forge](skills/agent-sprite-forge.md) | 一句话做出能直接玩的二维游戏：拍板一张角色定妆图，全套动作、地图、完整游戏全包；12 月 24 日发 v1.0，单日涨 770 星、Trending 第 2，总星数 8,998。 | 其他 | [源码](https://github.com/0x0funky/agent-sprite-forge) | [X 帖](https://x.com/ITopSkills/status/2137357124485148803) |
 | 67 | 2026-12-29 | [LinkedIn Skills](skills/linkedin-skills.md) | 12 个 AI 技能帮你把领英运营起来：写帖、写评论、去 AI 味、排一周计划，先访谈存你的真实故事，发布前必须你点头；一周涨约 2,150 星，总星数 8,937。 | 其他 | [源码](https://github.com/sergebulaev/linkedin-skills) | [X 帖](https://x.com/ITopSkills/status/2137717252359377253) |
 | 68 | 2026-12-30 | [claymation](skills/claymation.md) | 一句话让 AI 用代码捏出黏土定格动画：不用 3D 模型、不用视频 AI，改一处只动一处；建仓 19 天、两天涨约 40 倍到 1,876 星。 | 其他 | [源码](https://github.com/fournarin/claymation) | [X 帖](https://x.com/ITopSkills/status/2138079535577145566) |
+| 69 | 2026-12-31 | [wet-pixels](skills/wet-pixels.md) | 像素画会吃光：给 Claude Code / Codex 画、动画、导出精灵图，进 Godot 后实时光照天气昼夜、雨天地面反光；昨天建仓一天 1,933 星。 | 设计与 UI | [源码](https://github.com/DeadInternetStudios/wet-pixels) | [X 帖](https://x.com/ITopSkills/status/2138441748972286059) |
 
 ## 持续维护
 
