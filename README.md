@@ -12,11 +12,11 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 
 ## 说明
 
-本仓库收录第 1–69 期（2026-10-24 至 2026-12-31），每期一页见 `skills/` 目录。
+本仓库收录第 1–71 期（2026-10-24 至 2027-01-02），每期一页见 `skills/` 目录。
 星数等热度数据为**推荐当日实测**（以每页标注的推荐日期为准），星数会持续增长，请以仓库页面实时数据为准。
 视频文件不随仓库分发：每期中英文 54 秒竖屏视频见 X 帖（下表“视频”栏链接）与抖音 / YouTube（作者手动发布）。
 
-分类统计：编程提效与方法论（16 期）、设计与 UI（25 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（7 期）、其他（12 期）
+分类统计：编程提效与方法论（17 期）、设计与 UI（26 期）、安全与审计（3 期）、搜索、数据与逆向（6 期）、官方合集与专项（7 期）、其他（12 期）
 
 ## 分类索引
 
@@ -96,6 +96,9 @@ A daily pick of the newest and hottest AI agent skills — one episode every day
 | 67 | 2026-12-29 | [LinkedIn Skills](skills/linkedin-skills.md) | 12 个 AI 技能帮你把领英运营起来：写帖、写评论、去 AI 味、排一周计划，先访谈存你的真实故事，发布前必须你点头；一周涨约 2,150 星，总星数 8,937。 | 其他 | [源码](https://github.com/sergebulaev/linkedin-skills) | [X 帖](https://x.com/ITopSkills/status/2137717252359377253) |
 | 68 | 2026-12-30 | [claymation](skills/claymation.md) | 一句话让 AI 用代码捏出黏土定格动画：不用 3D 模型、不用视频 AI，改一处只动一处；建仓 19 天、两天涨约 40 倍到 1,876 星。 | 其他 | [源码](https://github.com/fournarin/claymation) | [X 帖](https://x.com/ITopSkills/status/2138079535577145566) |
 | 69 | 2026-12-31 | [wet-pixels](skills/wet-pixels.md) | 像素画会吃光：给 Claude Code / Codex 画、动画、导出精灵图，进 Godot 后实时光照天气昼夜、雨天地面反光；昨天建仓一天 1,933 星。 | 设计与 UI | [源码](https://github.com/DeadInternetStudios/wet-pixels) | [X 帖](https://x.com/ITopSkills/status/2138441748972286059) |
+| 70 | 2027-01-01 | [Cinematic Scroll Websites](skills/cinematic-scroll.md) | 滚动就是播放键：10 个电影式滚动网站设计，汉堡拆层、毛线滚成毛衣，往回滚倒放；圣诞建仓一周 676 星。 | 设计与 UI | [源码](https://github.com/Motionsites-AI/cinematic-scroll) | [X 帖](https://x.com/ITopSkills/status/2138805560606621888) |
+
+| 71 | 2027-01-02 | [Flywheel](skills/flywheel.md) | 让 AI 对结果负责，不只对任务负责：记忆优先的 AI 团队系统，队长定目标写计划、你批准才招人，复盘进团队记忆库；发布 4 天 1,998 星，单日涨幅第 1。 | 编程提效与方法论 | [源码](https://github.com/hindsightai/flywheel) | [X 帖](https://x.com/ITopSkills/status/2139166635717992711) |
 
 ## 持续维护
 
